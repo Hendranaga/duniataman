@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="id">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Dunia Taman - Solusi Hijau Lengkap</title>
+    
+    <!-- Fonts: Inter & Merriweather (Theme Utama) -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet"/>
+    <!-- Icons: Material Icons Round & Outlined -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries,typography"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2E5C45",      // Deep calming green
+                        primaryHover: "#1e3d2d", // Darker green
+                        secondary: "#8B5E3C",    // Earthy wood brown
+                        accent: "#F59E0B",       // Warm yellow/gold
+                        "background-light": "#FDFCF8",
+                        "background-dark": "#1C1917",
+                        "surface-light": "#F5F5F4",
+                        "surface-dark": "#292524",
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                        serif: ["Merriweather", "serif"],
+                        display: ["Merriweather", "serif"],
+                    },
+                    fontSize: {
+                        'base-lg': ['1.125rem', '1.75rem'], // Larger text for readability
+                    }
+                },
+            },
+        };
+    </script>
+
+    <style>
+        /* Smooth Focus for Accessibility */
+        *:focus-visible {
+            outline: 3px solid #F59E0B;
+            outline-offset: 4px;
+        }
+        
+        /* Utility to hide pages */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Background Patterns */
+        .hero-pattern {
+            background-color: #2E5C45;
+            background-image: url('https://www.transparenttextures.com/patterns/leaf.png');
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-gray-800 dark:text-gray-100 transition-colors duration-300 font-sans text-base-lg antialiased flex flex-col min-h-screen">
+
+    <!-- NAVIGATION (Shared) -->
+    <nav class="sticky top-0 z-50 bg-white/95 dark:bg-[#1C1917]/95 backdrop-blur shadow-md border-b border-stone-200 dark:border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-24">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="switchPage('home')">
+                    <span class="material-icons-round text-primary text-4xl">eco</span>
+                    <span class="font-serif font-bold text-2xl md:text-3xl text-primary tracking-tight">Dunia Taman</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <button onclick="switchPage('home')" class="nav-btn text-gray-900 dark:text-white hover:text-primary dark:hover:text-green-400 font-bold text-lg px-3 py-2 rounded-md transition underline decoration-2 decoration-stone-300 dark:decoration-stone-600 underline-offset-8 hover:decoration-primary">
+                        Beranda
+                    </button>
+                    <button onclick="switchPage('plants')" class="nav-btn text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-green-400 font-medium text-lg px-3 py-2 rounded-md transition">
+                        Katalog Tanaman
+                    </button>
+                    <button onclick="switchPage('design')" class="nav-btn text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-green-400 font-medium text-lg px-3 py-2 rounded-md transition">
+                        Desain Taman
+                    </button>
+                    <button onclick="switchPage('contact')" class="bg-primary hover:bg-green-800 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition transform hover:-translate-y-0.5 text-lg">
+                        Hubungi Kami
+                    </button>
+                    <!-- Dark Mode Toggle -->
+                    <button aria-label="Toggle Dark Mode" class="p-3 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary" onclick="document.documentElement.classList.toggle('dark')">
+                        <span class="material-icons-round text-2xl">brightness_4</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="inline-flex items-center justify-center p-3 rounded-md text-gray-700 dark:text-gray-200 hover:text-primary focus:outline-none">
+                        <span class="material-icons-round text-3xl">menu</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu Dropdown -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-2">
+                <button onclick="switchPage('home'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 text-base font-medium text-gray-700 dark:text-gray-200 hover:bg-stone-100 dark:hover:bg-stone-800 rounded-md">Beranda</button>
+                <button onclick="switchPage('plants'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 text-base font-medium text-gray-700 dark:text-gray-200 hover:bg-stone-100 dark:hover:bg-stone-800 rounded-md">Katalog Tanaman</button>
+                <button onclick="switchPage('design'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 text-base font-medium text-gray-700 dark:text-gray-200 hover:bg-stone-100 dark:hover:bg-stone-800 rounded-md">Desain Taman</button>
+                <button onclick="switchPage('contact'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 text-base font-medium text-primary font-bold hover:bg-stone-100 dark:hover:bg-stone-800 rounded-md">Hubungi Kami</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow">
+
+        <!-- ================= PAGE 1: BERANDA (HOME) ================= -->
+        <div id="home" class="page-section active">
+            <!-- Hero Section -->
+            <div class="relative">
+                <div class="absolute inset-0">
+                    <img alt="Dinding taman vertikal yang rimbun" class="w-full h-full object-cover" src="image.png"/>
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent dark:from-black/90 dark:via-black/70 dark:to-black/30"></div>
+                </div>
+                <div class="relative max-w-7xl mx-auto py-24 px-4 sm:py-32 sm:px-6 lg:px-8">
+                    <div class="md:w-3/4 lg:w-2/3">
+                        <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl font-serif drop-shadow-md mb-6 leading-tight">
+                            Bawa Ketenangan Alam <br/>ke Rumah Anda
+                        </h1>
+                        <p class="mt-6 text-xl text-stone-100 max-w-3xl leading-relaxed font-medium drop-shadow-sm">
+                            Kami mengkhususkan diri dalam taman vertikal, penataan tanaman yang rimbun, dan menciptakan ruang tenang untuk relaksasi. Sempurna untuk hunian dengan perawatan minimal.
+                        </p>
+                        <div class="mt-12 flex flex-col sm:flex-row gap-6">
+                            <button onclick="switchPage('plants')" class="flex items-center justify-center px-8 py-5 border border-transparent text-xl font-bold rounded-xl text-white bg-primary hover:bg-green-800 hover:scale-105 shadow-xl transition-all">
+                                <span class="material-icons-round mr-3 text-2xl">local_florist</span>
+                                Lihat Koleksi Tanaman
+                            </button>
+                            <button onclick="switchPage('design')" class="flex items-center justify-center px-8 py-5 border border-transparent text-xl font-bold rounded-xl text-white bg-secondary hover:bg-[#6d4a30] hover:scale-105 shadow-xl transition-all">
+                                <span class="material-icons-round mr-3 text-2xl">brush</span>
+                                Pesan Desain Taman
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Intro Section -->
+            <section class="py-16 md:py-24 bg-background-light dark:bg-background-dark">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                        <div class="mb-12 lg:mb-0">
+                            <img alt="bapasaya" class="rounded-3xl shadow-2xl w-full object-cover h-[500px]" src="bapakku.jpeg"/>
+                        </div>
+                        <div>
+                            <h2 class="text-3xl font-extrabold text-primary dark:text-green-400 font-serif sm:text-4xl mb-6">Berkebun Jadi Mudah & Indah</h2>
+                            <p class="text-xl text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">Di Dunia Taman, kami memahami kebahagiaan melihat tanaman tumbuh. Baik Anda memiliki halaman belakang yang luas atau teras kecil, kami membantu Anda merancang ruang hijau.</p>
+                            <p class="text-xl text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">Terinspirasi oleh hutan alami dan lanskap vertikal, desain kami membawa udara segar dan ketenangan tepat ke depan pintu Anda.</p>
+                            <ul class="space-y-4">
+                                <li class="flex items-center text-lg text-gray-700 dark:text-gray-200"><span class="material-icons-round text-primary dark:text-green-400 mr-3 text-3xl">check_circle</span> Tanaman Minim Perawatan</li>
+                                <li class="flex items-center text-lg text-gray-700 dark:text-gray-200"><span class="material-icons-round text-primary dark:text-green-400 mr-3 text-3xl">check_circle</span> Pemasangan Profesional</li>
+                                <li class="flex items-center text-lg text-gray-700 dark:text-gray-200"><span class="material-icons-round text-primary dark:text-green-400 mr-3 text-3xl">check_circle</span> Dukungan Perawatan Berkala</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gallery Preview -->
+            <section class="py-16 bg-surface-light dark:bg-surface-dark" id="gallery">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl font-bold text-gray-900 dark:text-white font-serif sm:text-4xl">Galeri Proyek</h2>
+                        <p class="mt-4 text-xl text-gray-600 dark:text-gray-300">Beberapa hasil karya kami.</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
+                        <img alt="Tanaman hijau" class="rounded-xl shadow-lg h-64 w-full object-cover border-4 border-white/20 hover:scale-105 transition duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChTTUzUIr-uJHGGk9WsGXgxyxvLRrIoz4GIRjdOlgk3LJu67_J1LQndx_LQFtIJLLThnmv_mxguVrw4jNWKO5MjbH8D0ZVTDj1VtWFG7j1JbqrShwHyZyehqaT604V1X6Pxe-bpcyJw14lj5oJ2zVyr-fpV7FhT-xaCXRNJCJLJyGA61ZPWK6Gg51--LpXcoTx7bM0SJQ1LizQmYOJO8gWztJ6kjdNjOfVctrZpnOz41sA1k0UCa6rCaqlneKZeKCerXB3_edog1wV"/>
+                        <img alt="Taman halaman belakang" class="rounded-xl shadow-lg h-64 w-full object-cover border-4 border-white/20 hover:scale-105 transition duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdV_sxDq8DzWgqP3faO6jf91sPOyQOo-MEpGSsuY8WVO0vfHRII86M-LhMHBFBjTxHmGVRGECVAcGkHsR2LNSPrDYF8NI8-E5MJWKtn7PDwvmAdwMoxeBHL5AhC0WSiM6AE9dm-0XTUACVT9P4mI-jlbb2bKPYjbiKrlzVn-X3_M4oatSksR5xEy8AbXk9WJAPpBtgEeXQwsxnjlDdKPo1fZypuFzepVEGMZ4LkMbbpt3s9rqQhGgjzH4eDFoudy5ZqMc0L0Hy0hcS"/>
+                        <img alt="Tanaman dalam ruangan" class="rounded-xl shadow-lg h-64 w-full object-cover border-4 border-white/20 hover:scale-105 transition duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLD0rptAUuUEekd2dItB_LG9Y7XbRbICljIsq56HE5FYj27doxhfI-jkXbRPVxEiffpgyF-yBb7dC1JNcOtnNmfSA6afFVxSluGb0wYLaDXQH_4AwIrze2-8BNbhGME1LNsanV2e2y0VD32obPk5WxG0aOWpc2z2temB0mFXIYsLClPrazG8QWGPZd_C9uiXJo5b0pb8ALeOnkJbLoE8yl5QYZf-1-6v_6-kuUln5EDDg6z5GmUNZdQlmLhrGOVtfnXdU_8F1A5qY0"/>
+                        <img alt="Tanaman pot" class="rounded-xl shadow-lg h-64 w-full object-cover border-4 border-white/20 hover:scale-105 transition duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDFTDcC0yvvPKvh11VkBjZslAp1EYpjyzdmmD1N1rq3eCn5bzNN6Vmw4JCFQcaJ2KEUOIxxRDhUjLMxHUrXnIIwwxvFck52QUhRFL78zFYA4RfH03ZYp7uhC2ZDNzMBiXj0xBP1palc2fYJvezAH9XFiV4sRqCS5pgzDbFcBKGQFFiWj4lOehzhoz-vbyFmYH8tPOghZSj1eGPyiO6QSh3Bo9uvXU0mWFGPb4ejkRb36HQvUp0M052NHQtASCBTkmz2p-p87coPNDi"/>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= PAGE 2: KATALOG TANAMAN (PLANTS) ================= -->
+        <div id="plants" class="page-section">
+            <header class="bg-primary dark:bg-green-900 py-16 px-4 sm:px-6 lg:px-8 shadow-lg relative overflow-hidden">
+                <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/leaf.png')]"></div>
+                <div class="max-w-7xl mx-auto relative z-10 text-center">
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-white font-serif mb-6 leading-tight drop-shadow-md">Temukan Teman Hijau Anda</h1>
+                    <p class="text-xl text-green-100 max-w-2xl mx-auto mb-10 font-medium">Koleksi tanaman pilihan yang sehat, segar, dan mudah dirawat.</p>
+                    <!-- Search Bar -->
+                    <div class="max-w-3xl mx-auto relative group">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <span class="material-icons-round text-gray-400 text-3xl group-focus-within:text-primary transition-colors">search</span>
+                        </div>
+                        <input class="block w-full pl-14 pr-4 py-5 rounded-2xl border-2 border-transparent focus:border-yellow-400 focus:ring-0 text-xl text-gray-900 placeholder-gray-500 shadow-xl" placeholder="Cari nama tanaman (contoh: Melati, Anggrek)..." type="text"/>
+                        <button class="absolute right-3 top-2 bottom-2 bg-secondary hover:bg-yellow-700 text-white font-bold py-2 px-6 rounded-xl transition-colors text-lg">Cari</button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <!-- Filters -->
+                <section aria-label="Filter Kategori" class="mb-12">
+                    <div class="flex flex-wrap gap-4 justify-center">
+                        <button class="px-8 py-3 rounded-full bg-primary text-white font-bold text-lg shadow-md border-2 border-primary">Semua</button>
+                        <button class="px-8 py-3 rounded-full bg-white dark:bg-stone-800 text-gray-700 dark:text-gray-200 font-bold text-lg shadow-sm border-2 border-stone-200 dark:border-stone-600 hover:border-primary hover:text-primary transition">Indoor</button>
+                        <button class="px-8 py-3 rounded-full bg-white dark:bg-stone-800 text-gray-700 dark:text-gray-200 font-bold text-lg shadow-sm border-2 border-stone-200 dark:border-stone-600 hover:border-primary hover:text-primary transition">Outdoor</button>
+                        <button class="px-8 py-3 rounded-full bg-white dark:bg-stone-800 text-gray-700 dark:text-gray-200 font-bold text-lg shadow-sm border-2 border-stone-200 dark:border-stone-600 hover:border-primary hover:text-primary transition">Mudah Dirawat</button>
+                    </div>
+                </section>
+
+                <!-- Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <!-- Item 1 -->
+                    <article class="bg-white dark:bg-[#292524] rounded-2xl shadow-lg border border-stone-200 dark:border-stone-700 overflow-hidden flex flex-col hover:shadow-2xl transition duration-300">
+                        <div class="relative h-72">
+                            <img alt="Lidah Mertua" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLD0rptAUuUEekd2dItB_LG9Y7XbRbICljIsq56HE5FYj27doxhfI-jkXbRPVxEiffpgyF-yBb7dC1JNcOtnNmfSA6afFVxSluGb0wYLaDXQH_4AwIrze2-8BNbhGME1LNsanV2e2y0VD32obPk5WxG0aOWpc2z2temB0mFXIYsLClPrazG8QWGPZd_C9uiXJo5b0pb8ALeOnkJbLoE8yl5QYZf-1-6v_6-kuUln5EDDg6z5GmUNZdQlmLhrGOVtfnXdU_8F1A5qY0"/>
+                            <div class="absolute top-4 right-4 bg-green-100 text-green-800 text-sm font-bold px-4 py-2 rounded-full shadow-sm">Indoor</div>
+                        </div>
+                        <div class="p-8 flex-1 flex flex-col">
+                            <h3 class="text-2xl font-serif font-bold text-gray-900 dark:text-white mb-3">Lidah Mertua</h3>
+                            <p class="text-lg text-gray-600 dark:text-gray-300 mb-6 flex-1 leading-relaxed">Sangat tangguh dan minim perawatan. Mampu membersihkan udara di dalam ruangan.</p>
+                            <div class="flex items-center justify-between mt-auto pt-6 border-t border-stone-100 dark:border-stone-700">
+                                <div>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Harga</p>
+                                    <span class="text-2xl font-bold text-secondary dark:text-orange-400">Rp 75.000</span>
+                                </div>
+                                <button class="bg-primary hover:bg-green-800 text-white p-3 rounded-full shadow-md transition-colors">
+                                    <span class="material-icons-round text-3xl">add_shopping_cart</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Item 2 -->
+                    <article class="bg-white dark:bg-[#292524] rounded-2xl shadow-lg border border-stone-200 dark:border-stone-700 overflow-hidden flex flex-col hover:shadow-2xl transition duration-300">
+                        <div class="relative h-72">
+                            <img alt="Sirih Gading" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChTTUzUIr-uJHGGk9WsGXgxyxvLRrIoz4GIRjdOlgk3LJu67_J1LQndx_LQFtIJLLThnmv_mxguVrw4jNWKO5MjbH8D0ZVTDj1VtWFG7j1JbqrShwHyZyehqaT604V1X6Pxe-bpcyJw14lj5oJ2zVyr-fpV7FhT-xaCXRNJCJLJyGA61ZPWK6Gg51--LpXcoTx7bM0SJQ1LizQmYOJO8gWztJ6kjdNjOfVctrZpnOz41sA1k0UCa6rCaqlneKZeKCerXB3_edog1wV"/>
+                            <div class="absolute top-4 right-4 bg-green-100 text-green-800 text-sm font-bold px-4 py-2 rounded-full shadow-sm">Merambat</div>
+                        </div>
+                        <div class="p-8 flex-1 flex flex-col">
+                            <h3 class="text-2xl font-serif font-bold text-gray-900 dark:text-white mb-3">Sirih Gading</h3>
+                            <p class="text-lg text-gray-600 dark:text-gray-300 mb-6 flex-1 leading-relaxed">Tanaman hias gantung yang cantik. Tumbuh subur meski di tempat yang kurang cahaya.</p>
+                            <div class="flex items-center justify-between mt-auto pt-6 border-t border-stone-100 dark:border-stone-700">
+                                <div>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Harga</p>
+                                    <span class="text-2xl font-bold text-secondary dark:text-orange-400">Rp 35.000</span>
+                                </div>
+                                <button class="bg-primary hover:bg-green-800 text-white p-3 rounded-full shadow-md transition-colors">
+                                    <span class="material-icons-round text-3xl">add_shopping_cart</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                     <!-- Item 3 -->
+                     <article class="bg-white dark:bg-[#292524] rounded-2xl shadow-lg border border-stone-200 dark:border-stone-700 overflow-hidden flex flex-col hover:shadow-2xl transition duration-300">
+                        <div class="relative h-72">
+                            <img alt="Monstera" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDFTDcC0yvvPKvh11VkBjZslAp1EYpjyzdmmD1N1rq3eCn5bzNN6Vmw4JCFQcaJ2KEUOIxxRDhUjLMxHUrXnIIwwxvFck52QUhRFL78zFYA4RfH03ZYp7uhC2ZDNzMBiXj0xBP1palc2fYJvezAH9XFiV4sRqCS5pgzDbFcBKGQFFiWj4lOehzhoz-vbyFmYH8tPOghZSj1eGPyiO6QSh3Bo9uvXU0mWFGPb4ejkRb36HQvUp0M052NHQtASCBTkmz2p-p87coPNDi"/>
+                            <div class="absolute top-4 right-4 bg-yellow-100 text-yellow-800 text-sm font-bold px-4 py-2 rounded-full shadow-sm">Favorit</div>
+                        </div>
+                        <div class="p-8 flex-1 flex flex-col">
+                            <h3 class="text-2xl font-serif font-bold text-gray-900 dark:text-white mb-3">Monstera King</h3>
+                            <p class="text-lg text-gray-600 dark:text-gray-300 mb-6 flex-1 leading-relaxed">Ikon tanaman hias tropis. Daunnya yang lebar dan unik memberikan kesan mewah.</p>
+                            <div class="flex items-center justify-between mt-auto pt-6 border-t border-stone-100 dark:border-stone-700">
+                                <div>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Harga</p>
+                                    <span class="text-2xl font-bold text-secondary dark:text-orange-400">Rp 120.000</span>
+                                </div>
+                                <button class="bg-primary hover:bg-green-800 text-white p-3 rounded-full shadow-md transition-colors">
+                                    <span class="material-icons-round text-3xl">add_shopping_cart</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="mt-16 text-center">
+                    <button class="inline-flex items-center px-8 py-4 border-2 border-primary text-xl font-bold rounded-xl text-primary hover:bg-primary hover:text-white dark:text-green-400 dark:border-green-400 dark:hover:bg-green-900 transition-all">
+                        Muat Lebih Banyak
+                        <span class="material-icons-round ml-2">expand_more</span>
+                    </button>
+                </div>
+            </main>
+            
+            <section class="bg-surface-light dark:bg-surface-dark py-16 border-t border-stone-200 dark:border-stone-800">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-white dark:bg-[#1C1917] rounded-3xl p-8 md:p-12 shadow-md flex flex-col md:flex-row items-center gap-8">
+                        <div class="bg-green-100 dark:bg-green-900 p-6 rounded-full flex-shrink-0">
+                            <span class="material-icons-round text-primary dark:text-green-300 text-5xl">local_shipping</span>
+                        </div>
+                        <div class="text-center md:text-left">
+                            <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 dark:text-white mb-3">Kami Antar Sampai Teras Rumah</h2>
+                            <p class="text-xl text-gray-600 dark:text-gray-300 leading-relaxed">Tidak perlu repot membawa pot berat. Tim kami akan mengantarkan tanaman pilihan Anda dengan aman.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= PAGE 3: DESAIN TAMAN (DESIGN) ================= -->
+        <div id="design" class="page-section">
+            <div class="relative">
+                <div class="absolute inset-0">
+                    <img alt="Desain taman" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8XvuhaS4tveyywh42YaqCwSKfn_odSsTEhVregmOaYBUnN8baEoLzWtLePjyvC-WZpmrSRyznDdkJAO7yqUSySv5RPg6YP3pIkAq1sVg34THzUKlVl5FqNXVvv5DJT7Z2ds-nQfOIMRDnTOwxwNN2U5TKcsj7aNoylYvvLxpA1HWSNzSPRbJghOCMvdzDC3S6423X_eBaMmnCxMv7TypetAAo5mE9tZTvK1-Mw0zDpG5yVe3B_A6RPGhkOAQd7z92nmnwrMANJOwY"/>
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent"></div>
+                </div>
+                <div class="relative max-w-7xl mx-auto py-24 px-4 sm:py-32 sm:px-6 lg:px-8">
+                    <div class="md:w-3/4 lg:w-2/3">
+                        <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl font-serif drop-shadow-md mb-6 leading-tight">Wujudkan Taman Impian di Rumah Anda</h1>
+                        <p class="mt-6 text-xl text-stone-100 max-w-3xl leading-relaxed font-medium drop-shadow-sm">Kami menyediakan layanan desain taman profesional untuk menciptakan ruang hijau yang asri, fungsional, dan mudah dirawat.</p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="py-16 bg-background-light dark:bg-background-dark text-center">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <span class="text-primary dark:text-green-400 font-bold text-lg tracking-wider uppercase mb-2 block">Layanan Kami</span>
+                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white font-serif sm:text-4xl mb-6">Desain untuk Ketenangan Hati</h2>
+                    <p class="text-xl text-gray-600 dark:text-gray-300 leading-relaxed">Setiap taman yang kami rancang mengutamakan keamanan akses, kemudahan perawatan, dan keindahan estetika.</p>
+                </div>
+            </section>
+
+            <section class="py-12 bg-surface-light dark:bg-surface-dark">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+                    <!-- Service 1 -->
+                    <div class="flex flex-col lg:flex-row gap-12 items-center">
+                        <div class="lg:w-1/2">
+                            <img alt="menata taman kecil" class="rounded-3xl shadow-xl w-full h-[450px] object-cover" src="proyekperumahan1.jpeg"/>
+                        </div>
+                        <div class="lg:w-1/2">
+                            <div class="flex items-center gap-3 mb-4">
+                               
+                                <h3 class="text-3xl md:text-4xl font-bold text-primary dark:text-green-400 font-serif">Menata taman kecil</h3>
+                            </div>
+                            <p class="text-xl text-gray-700 dark:text-gray-200 mb-6 leading-relaxed">Membersihkan tanah dan mengatur tanaman hias.</p>
+                            <div class="bg-white dark:bg-[#1C1917] p-8 rounded-2xl shadow-sm border border-stone-200 dark:border-stone-700">
+                                <h4 class="font-bold text-lg mb-4 text-gray-900 dark:text-white border-b pb-2">Yang Termasuk:</h4>
+                                <ul class="space-y-4">
+                                    <li class="flex items-center text-lg text-gray-600 dark:text-gray-300"><span class="material-icons-round text-green-500 mr-3 text-2xl">check_circle</span> Konsultasi Gratis</li>
+                                    <li class="flex items-center text-lg text-gray-600 dark:text-gray-300"><span class="material-icons-round text-green-500 mr-3 text-2xl">check_circle</span> Rekomendasi Tanaman Pot</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+                    <!-- Service 2 -->
+                    <div class="flex flex-col lg:flex-row gap-12 items-center">
+                        <div class="lg:w-1/2">
+                            <img alt="merapikan taman vertikal dan batu koral" class="rounded-3xl shadow-xl w-full h-[450px] object-cover" src="proyekperumahan2.jpeg"/>
+                        </div>
+                        <div class="lg:w-1/2">
+                            <div class="flex items-center gap-3 mb-4">
+                                <h3 class="text-3xl md:text-4xl font-bold text-primary dark:text-green-400 font-serif">Merapikan taman vertikal dan batu koral</h3>
+                            </div>
+                            <p class="text-xl text-gray-700 dark:text-gray-200 mb-6 leading-relaxed">sambil mengecek hasil pekerjaan</p>
+                            <div class="bg-white dark:bg-[#1C1917] p-8 rounded-2xl shadow-sm border border-stone-200 dark:border-stone-700">
+                                <h4 class="font-bold text-lg mb-4 text-gray-900 dark:text-white border-b pb-2">Yang Termasuk:</h4>
+                                <ul class="space-y-4">
+                                    <li class="flex items-center text-lg text-gray-600 dark:text-gray-300"><span class="material-icons-round text-green-500 mr-3 text-2xl">check_circle</span> Konsultasi Gratis</li>
+                                    <li class="flex items-center text-lg text-gray-600 dark:text-gray-300"><span class="material-icons-round text-green-500 mr-3 text-2xl">check_circle</span> Rekomendasi Tanaman Pot</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Service 3 -->
+                    <div class="flex flex-col lg:flex-row-reverse gap-12 items-center">
+                        <div class="lg:w-1/2">
+                            <img alt="membersihkan dan merawat taman halaman rumah" class="rounded-3xl shadow-xl w-full h-[450px] object-cover" src="proyekperumahan3.jpeg"/>
+                        </div>
+                        <div class="lg:w-1/2">
+                            <div class="flex items-center gap-3 mb-4">
+                                <h3 class="text-3xl md:text-4xl font-bold text-primary dark:text-green-400 font-serif">Membersihkan dan merawat taman halaman rumah</h3>
+                            </div>
+                            <p class="text-xl text-gray-700 dark:text-gray-200 mb-6 leading-relaxed">menyiram dan merapikan area hijau.</p>
+                            <div class="bg-white dark:bg-[#1C1917] p-8 rounded-2xl shadow-sm border border-stone-200 dark:border-stone-700">
+                                <h4 class="font-bold text-lg mb-4 text-gray-900 dark:text-white border-b pb-2">Yang Termasuk:</h4>
+                                <ul class="space-y-4">
+                                    <li class="flex items-center text-lg text-gray-600 dark:text-gray-300"><span class="material-icons-round text-green-500 mr-3 text-2xl">check_circle</span> Sistem Irigasi Otomatis</li>
+                                    <li class="flex items-center text-lg text-gray-600 dark:text-gray-300"><span class="material-icons-round text-green-500 mr-3 text-2xl">check_circle</span> Perawatan 1 Bulan Pertama</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= PAGE 4: HUBUNGI KAMI (CONTACT) ================= -->
+        <div id="contact" class="page-section">
+            <!-- Hero for Contact -->
+            <section class="px-6 py-16 md:py-24 bg-background-light dark:bg-background-dark">
+                <div class="mx-auto max-w-4xl text-center">
+                    <h2 class="mb-4 text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white md:text-6xl font-serif">Hubungi Kami</h2>
+                    <p class="text-xl font-medium text-gray-600 dark:text-gray-300 md:text-2xl">Kami siap membantu membuat kebun Anda tumbuh subur.</p>
+                </div>
+            </section>
+
+            <!-- Giant Buttons (Adapted Theme) -->
+            <section class="px-6 py-16 md:py-24 bg-background-light dark:bg-background-dark">
+                <div class="mx-auto max-w-4xl text-center">
+                    <h2 class="mb-4 text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white md:text-6xl font-serif">Hubungi Kami</h2>
+                    <p class="text-xl font-medium text-gray-600 dark:text-gray-300 md:text-2xl">Kami siap membantu membuat kebun Anda tumbuh subur.</p>
+                </div>
+            </section>
+
+            <!-- Giant Buttons (DIUBAH JADI LINK WHATSAPP) -->
+            <section class="px-6 pb-12">
+                <div class="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
+                    
+                    <!-- Tombol 1: Telepon Sekarang (Langsung ke WA) -->
+                    <!-- GANTI NOMOR DIBAWAH INI (628xxxxxxxx) -->
+                    <a href="https://wa.me/6281510031570?text=Halo%20Admin,%20saya%20mau%20bertanya%20lebih%20lanjut%20via%20telepon/tanya%20jawab." 
+                       target="_blank"
+                       class="group relative flex flex-col items-center justify-center gap-4 rounded-3xl bg-primary p-10 text-center shadow-lg transition-transform hover:-translate-y-1 hover:shadow-xl active:scale-95 border-4 border-transparent focus:border-white cursor-pointer">
+                        <div class="rounded-full bg-white/20 p-4 backdrop-blur-sm">
+                            <span class="material-symbols-outlined text-6xl text-white">call</span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <span class="text-3xl font-bold text-white">Telepon Sekarang</span>
+                            <span class="text-lg font-medium text-green-100">Langsung ke WhatsApp</span>
+                        </div>
+                    </a>
+
+                    <!-- Tombol 2: Chat WhatsApp -->
+                    <!-- GANTI NOMOR DIBAWAH INI (628xxxxxxxx) -->
+                    <a href="https://wa.me/6281510031570?text=Halo%20Admin,%20saya%20tertarik%20dengan%20produk%20Dunia%20Taman" 
+                       target="_blank"
+                       class="group relative flex flex-col items-center justify-center gap-4 rounded-3xl bg-white border-4 border-stone-200 p-10 text-center shadow-lg transition-transform hover:-translate-y-1 hover:border-primary hover:shadow-xl active:scale-95 dark:bg-[#1C1917] dark:border-stone-700 cursor-pointer">
+                        <div class="rounded-full bg-green-100 p-4">
+                            <span class="material-symbols-outlined text-6xl text-green-600 dark:text-green-400">chat</span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <span class="text-3xl font-bold text-gray-900 dark:text-white">Chat WhatsApp</span>
+                            <span class="text-lg font-medium text-gray-600 dark:text-gray-300">Kirim Pesan Langsung</span>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Info & Form -->
+            <section class="bg-white py-16 px-6 dark:bg-[#292524]">
+                <div class="mx-auto max-w-5xl">
+                    <div class="grid gap-12 lg:grid-cols-2 lg:items-start">
+                        <!-- Info -->
+                        <div class="flex flex-col gap-10">
+                            <div class="flex gap-6 items-start">
+                                <div class="mt-1 flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-green-100 text-primary dark:bg-green-900 dark:text-green-300">
+                                    <span class="material-symbols-outlined text-4xl">storefront</span>
+                                </div>
+                                <div>
+                                    <h3 class="mb-2 text-2xl font-bold text-gray-900 dark:text-white">Alamat Toko</h3>
+                                    <p class="text-xl leading-relaxed text-gray-600 dark:text-gray-300">PMVP+7RH, Raya Jl. Graha Raya Bintaro, Pd. Kacang Bar., Kec. Pd. Aren, <br/>Kota Tangerang Selatan, Banten 15226</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-6 items-start">
+                                <div class="mt-1 flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-green-100 text-primary dark:bg-green-900 dark:text-green-300">
+                                    <span class="material-symbols-outlined text-4xl">schedule</span>
+                                </div>
+                                <div>
+                                    <h3 class="mb-2 text-2xl font-bold text-gray-900 dark:text-white">Jam Buka</h3>
+                                    <p class="text-xl leading-relaxed text-gray-600 dark:text-gray-300"><span class="font-bold text-gray-900 dark:text-white">Buka Setiap Hari</span><br/>08.00 - 17.00 WIB</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Form (FORMSPREE) -->
+                        <div class="bg-stone-50 dark:bg-[#1f1c1b] p-10 rounded-3xl border border-stone-200 dark:border-stone-700">
+                            <!-- FORMSPREE FORM START -->
+                            <form action="https://formspree.io/f/meekbqpn" method="POST" class="space-y-6">
+                                
+                                <div>
+                                    <label class="block text-lg font-medium text-gray-700 dark:text-gray-300 mb-2" for="name">Nama Lengkap</label>
+                                    <input class="block w-full rounded-lg border-stone-300 dark:border-stone-600 shadow-sm focus:border-primary focus:ring-primary text-lg p-4 dark:bg-stone-800 dark:text-white" 
+                                           id="name" 
+                                           name="name" 
+                                           type="text" 
+                                           placeholder="Nama Bapak/Ibu" 
+                                           required/>
+                                </div>
+
+                                <div>
+                                    <label class="block text-lg font-medium text-gray-700 dark:text-gray-300 mb-2" for="email">Email</label>
+                                    <input class="block w-full rounded-lg border-stone-300 dark:border-stone-600 shadow-sm focus:border-primary focus:ring-primary text-lg p-4 dark:bg-stone-800 dark:text-white" 
+                                           id="email" 
+                                           name="email" 
+                                           type="text" 
+                                           placeholder="..." 
+                                           required/>
+                                </div>
+
+                                <div>
+                                    <label class="block text-lg font-medium text-gray-700 dark:text-gray-300 mb-2" for="message">Pesan Anda</label>
+                                    <textarea rows="4" 
+                                              class="block w-full rounded-lg border-stone-300 dark:border-stone-600 shadow-sm focus:border-primary focus:ring-primary text-lg p-4 dark:bg-stone-800 dark:text-white" 
+                                              id="message" 
+                                              name="message" 
+                                              placeholder="Tulis pesan Anda di sini..." 
+                                              required></textarea>
+                                </div>
+
+                                <button type="submit" 
+                                        class="w-full flex justify-center py-4 px-6 border border-transparent rounded-lg shadow-sm text-xl font-bold text-white bg-primary hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-colors">
+                                    Kirim Pesan
+                                </button>
+                            </form>
+                            <!-- FORMSPREE FORM END -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- FOOTER (Shared) -->
+    <footer class="bg-[#1C1917] text-white pt-16 pb-8 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="material-icons-round text-green-400 text-3xl">eco</span>
+                        <span class="font-serif font-bold text-2xl">Dunia Taman</span>
+                    </div>
+                    <p class="text-gray-400 text-lg">Menciptakan lingkungan hijau yang damai untuk rumah dan kantor sejak lama.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold font-serif mb-4 text-green-400">Tautan Cepat</h3>
+                    <ul class="space-y-3 text-lg text-gray-300">
+                        <li><button onclick="switchPage('home')" class="hover:text-white">Beranda</button></li>
+                        <li><button onclick="switchPage('plants')" class="hover:text-white">Katalog Tanaman</button></li>
+                        <li><button onclick="switchPage('design')" class="hover:text-white">Layanan Desain</button></li>
+                        <li><button onclick="switchPage('contact')" class="hover:text-white">Hubungi Kami</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold font-serif mb-4 text-green-400">Jam Buka</h3>
+                    <ul class="space-y-3 text-lg text-gray-300">
+                        <li>Setiap Hari: 08:00 - 17:00</li>
+                        
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-stone-800 pt-8 text-center text-gray-500 text-sm">
+                © 2023 Dunia Taman. Hak cipta dilindungi. Dirancang dengan penuh perhatian.
+            </div>
+        </div>
+    </footer>
+
+    <a href="#" class="fixed bottom-6 right-6 z-50 flex flex-col items-center justify-center group focus:outline-none" aria-label="Kembali ke Atas">
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'});" class="w-16 h-16 bg-[#2E5C45] text-white rounded-full shadow-lg flex items-center justify-center hover:bg-green-700 hover:scale-110 transition-all duration-300 focus:ring-4 focus:ring-green-300 border-2 border-white/20">
+            <span class="material-icons-round text-4xl">arrow_upward</span>
+        </button>
+        <span class="mt-2 text-primary font-bold bg-white/80 dark:bg-stone-800/80 px-2 py-1 rounded backdrop-blur-sm text-sm shadow-sm dark:text-green-400">Atas</span>
+    </a>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Simple Router
+        function switchPage(pageId) {
+            // Sembunyikan semua halaman
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => {
+                page.classList.remove('active');
+                // Tambahkan delay kecil untuk animasi yang lebih halus jika diinginkan
+                setTimeout(() => {
+                    if(!page.classList.contains('active')) {
+                        page.style.display = 'none';
+                    }
+                }, 500); // Sesuaikan dengan durasi animasi CSS
+            });
+
+            // Tampilkan halaman yang dipilih
+            const selectedPage = document.getElementById(pageId);
+            if (selectedPage) {
+                selectedPage.style.display = 'block';
+                // Sedikit timeout agar transisi CSS berjalan
+                setTimeout(() => {
+                    selectedPage.classList.add('active');
+                }, 10);
+            }
+            
+            // Scroll ke atas
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Update Nav Styling (Optional visual feedback)
+            updateNavActiveState(pageId);
+        }
+
+        function updateNavActiveState(pageId) {
+            // Reset semua tombol nav (logika sederhana)
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => {
+                btn.classList.remove('underline', 'decoration-primary');
+                btn.classList.add('text-gray-700');
+            });
+            
+            // Highlight tombol aktif
+            // (Dalam implementasi nyata, tambahkan ID ke tombol nav agar lebih mudah di-target)
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
